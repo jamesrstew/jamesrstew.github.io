@@ -231,7 +231,7 @@ ${page.published ? `<meta property="article:published_time" content="${page.publ
 ${page.body}
 </main>
 <footer class="site">
-  <a href="mailto:${site.email}">${esc(site.email)}</a> · <a href="/feed.xml">RSS</a> · <a href="/llms.txt">llms.txt</a>
+  <a href="mailto:${site.email}">${esc(site.email)}</a> · <a href="/feed.xml">RSS</a>
 </footer>
 </body>
 </html>

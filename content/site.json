@@ -29,6 +29,7 @@
   ],
 
   "projects": [
+    { "name": "Park Roulette", "url": "https://parkroulette.quest", "blurb": "Spin a wheel to pick a playground in Central Oregon, then stamp your family's passport." },
     { "name": "Toastery Roastery", "url": "https://toasteryroastery.com", "blurb": "Micro-roasted coffee, made to order. The anti-coffee-subscription subscription." },
     { "name": "Birthday Bread", "url": "https://birthdaybread.com", "blurb": "Text \"bread\" and a loaf shows up for someone you love. I keep no profit." },
     { "name": "James St. Journal", "url": "https://www.jamesstjournal.com/", "blurb": "A daily paper written and edited by Claude. It ran for 147 editions." },
@@ -43,7 +44,8 @@
   ],
 
   "press": [
-    { "title": "Garage upstart turns Polymarket bets into benchmarks", "url": "https://www.risk.net/markets/7963857/garage-upstart-turns-polymarket-bets-into-benchmarks", "date": "2026-07-17", "publisher": "Risk.net", "about": "Belief Systems" }
+    { "title": "Garage upstart turns Polymarket bets into benchmarks", "url": "https://www.risk.net/markets/7963857/garage-upstart-turns-polymarket-bets-into-benchmarks", "date": "2026-07-17", "publisher": "Risk.net", "about": "Belief Systems" },
+    { "title": "Can't pick a park? Bend-built 'Park Roulette' lets Central Oregonians spin wheel of 110 options", "url": "https://bendbulletin.com/2026/11/24/bend-built-park-roulette-lets-central-oregonians-spin-wheel-for-110-local-parks/", "date": "2026-11-24", "publisher": "The Bulletin", "about": "Park Roulette" }
   ],
 
   "elsewhere": [
