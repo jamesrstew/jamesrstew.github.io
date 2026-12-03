@@ -2,6 +2,7 @@
 title: Good Eggs
 date: 2024-01-21
 description: I love good eggs. A slightly satirical formula for gauging eggcellence, and a ranking of the eggs I could find.
+topic: eggs
 ---
 
 <video controls preload="none" poster="/img/Screenshot2024-01-22at6.55.56AM.webp" src="/video/v12044gd0000cjtpnnrc77ubtfr1sgjg.mp4"></video>

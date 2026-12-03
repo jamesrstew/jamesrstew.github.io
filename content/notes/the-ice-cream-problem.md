@@ -2,6 +2,7 @@
 title: The Ice Cream Problem
 date: 2026-11-06
 description: On opinionated defaults, and what I learned building DevKit at Eigen Labs.
+topic: ice cream
 ---
 
 When I worked at Eigen Labs, we had a powerful platform that people were having trouble using.

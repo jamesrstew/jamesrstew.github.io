@@ -14,7 +14,7 @@ My personal website. It's plain HTML and CSS, built by one small script with no 
    ---
    ```
 
-   Optional fields: `description` (the one-line summary for search and link previews; otherwise the first paragraph is used), `updated` (a later date, shown as "Updated …"), `originally` (a link to where it first ran, like LinkedIn), and `draft: true` (keeps it off the site).
+   Optional fields: `description` (the one-line summary for search and link previews; otherwise the first paragraph is used), `updated` (a later date, shown as "Updated …"), `originally` (a link to where it first ran, like LinkedIn), `draft: true` (keeps it off the site), and `topic` (a few words, like `ice cream`; the three newest notes with one fill the "Lately that's been…" line on the homepage).
 3. Commit and push to `master`. The site rebuilds and goes live in about a minute.
 
 No computer handy? On GitHub, open `content/notes/`, choose **Add file → Upload files**, drop the `.md` in, and commit.

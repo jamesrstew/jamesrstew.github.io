@@ -33,7 +33,7 @@ const LEGACY = {
 // Paths on jamesstew.art served by other repos (GitHub Pages project sites). Never generate these.
 const RESERVED = ['telluride-splitwise', 'mock-interview-machine', 'stablecoin-payouts-poc'];
 
-const FRONT_MATTER_KEYS = ['title', 'date', 'updated', 'description', 'image', 'originally', 'draft'];
+const FRONT_MATTER_KEYS = ['title', 'date', 'updated', 'description', 'image', 'originally', 'draft', 'topic'];
 
 class BuildError extends Error {}
 const fail = (msg) => { throw new BuildError(msg); };
@@ -236,6 +236,14 @@ ${page.body}
 </body>
 </html>
 `;
+}
+
+// "{{lately}}" in about.md becomes the topics of the three newest notes that have one, e.g.
+// "[ice cream](/notes/...), [eggs](/notes/...), and [hourglasses](/notes/...)".
+function lately(notes) {
+  const links = notes.filter((n) => n.topic).slice(0, 3).map((n) => `[${n.topic}](${n.url})`);
+  if (!links.length) fail('content/about.md uses {{lately}}, but no note has a "topic" in its front matter');
+  return links.length < 3 ? links.join(' and ') : `${links[0]}, ${links[1]}, and ${links[2]}`;
 }
 
 const noteList = (notes) => `<ul class="index">
@@ -691,7 +699,7 @@ async function build() {
   const started = Date.now();
   const site = JSON.parse(fs.readFileSync(path.join(CONTENT, 'site.json'), 'utf8'));
   const notes = loadNotes();
-  const about = renderMarkdown(fs.readFileSync(path.join(CONTENT, 'about.md'), 'utf8'));
+  const about = renderMarkdown(fs.readFileSync(path.join(CONTENT, 'about.md'), 'utf8').replace('{{lately}}', () => lately(notes)));
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT);

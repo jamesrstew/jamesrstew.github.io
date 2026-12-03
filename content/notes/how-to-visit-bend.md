@@ -2,6 +2,7 @@
 title: How to Visit Bend
 date: 2026-12-01
 description: Reading about my own town in other languages.
+topic: travel guides to Bend
 ---
 
 Taylor and I were walking the dog one day when a retired couple pulled over to ask us where to eat. They had a paper map from the tourism bureau. From their accents I figured they were German. We gave them a few ideas for dinner downtown and off they went.

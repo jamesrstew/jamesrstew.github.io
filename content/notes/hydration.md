@@ -2,6 +2,7 @@
 title: I Love LMNT. LMNT Is a Scam.
 date: 2024-10-20
 description: My complicated relationship with LMNT, and how I made my own electrolyte mix at home.
+topic: electrolytes
 ---
 
 I love LMNT. It’s my go-to for hydration, especially after a tough workout or a long day in the sun. But let me tell you -- LMNT is also a scam. Or at least, it's overpriced. Let me explain why.

@@ -2,6 +2,7 @@
 title: Who Put Vitamin D in Milk?
 date: 2026-12-02
 description: On the old decisions we inherit without knowing someone made them.
+topic: vitamin D in milk
 ---
 
 How many of the things we consider normal were actually decided by someone?

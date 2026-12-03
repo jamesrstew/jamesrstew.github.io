@@ -3,6 +3,7 @@ title: Low / No Tech
 date: 2025-09-08
 updated: 2025-10-30
 description: Reflections on technology overload and the enduring value of simple, low-tech inventions that solve fundamental problems.
+topic: hourglasses
 ---
 
 One of my favorite rituals is sitting in the sauna. The heat is quieting. Time slows down. In the corner there’s a small hourglass — a simple sand timer that measures fifteen minutes. No electronics, no beeps, no Bluetooth. Just sand falling through a narrow glass throat. It works as well today as it did centuries ago.
