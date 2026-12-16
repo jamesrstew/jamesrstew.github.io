@@ -18,6 +18,7 @@ import { Marked } from './vendor/marked.esm.js';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, '_site');
 const CONTENT = path.join(ROOT, 'content');
+const PAGES = path.join(ROOT, 'pages'); // hand-built pages: pages/<name>/ is copied as is to /<name>/
 const STATIC = ['img', 'video', 'favicon.svg', 'favicon.png', 'favicon.ico', 'apple-touch-icon.png', 'CNAME', 'robots.txt', 'style.css'];
 
 // URLs from earlier versions of the site. Each one gets a redirect page so old links keep working.
@@ -157,6 +158,18 @@ function loadNotes() {
   }
   // Newest first; ties broken by file name so the order is stable.
   return notes.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}
+
+function loadPages() {
+  if (!fs.existsSync(PAGES)) return [];
+  return fs.readdirSync(PAGES, { withFileTypes: true }).filter((d) => d.isDirectory()).map(({ name }) => {
+    const file = `pages/${name}/index.html`;
+    if (!fs.existsSync(path.join(ROOT, file))) fail(`pages/${name}: missing index.html`);
+    const date = (fs.readFileSync(path.join(ROOT, file), 'utf8').match(/article:published_time" content="([^"]+)"/) || [])[1];
+    if (!date) fail(`${file}: missing the article:published_time meta tag`);
+    checkDate(date, 'article:published_time', file);
+    return { name, url: `/${name}/`, date };
+  });
 }
 
 // ---------------------------------------------------------------- templates
@@ -481,10 +494,11 @@ ${notes.map((n) => `<entry>
 `;
 }
 
-function sitemap(site, notes) {
+function sitemap(site, notes, pages) {
   const urls = [
     ['/', notes[0].updated || notes[0].date],
     ['/notes/', notes[0].date],
+    ...pages.map((p) => [p.url, p.date]),
     ...notes.map((n) => [n.url, n.updated || n.date]),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -699,11 +713,16 @@ async function build() {
   const started = Date.now();
   const site = JSON.parse(fs.readFileSync(path.join(CONTENT, 'site.json'), 'utf8'));
   const notes = loadNotes();
+  const pages = loadPages();
   const about = renderMarkdown(fs.readFileSync(path.join(CONTENT, 'about.md'), 'utf8').replace('{{lately}}', () => lately(notes)));
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT);
   for (const p of STATIC) fs.cpSync(path.join(ROOT, p), path.join(OUT, p), { recursive: true });
+  for (const { name } of pages) {
+    if (fs.existsSync(path.join(OUT, name)) || name === 'notes' || name === 'og') fail(`pages/${name} would overwrite something else at /${name}/`);
+    fs.cpSync(path.join(PAGES, name), path.join(OUT, name), { recursive: true });
+  }
 
   const clash = fs.readdirSync(OUT).filter((p) => RESERVED.includes(p));
   if (clash.length) fail(`${clash.join(', ')} would shadow a project site served from another repo`);
@@ -721,7 +740,7 @@ async function build() {
   write('404.html', notFoundPage(site));
   for (const [from, to] of Object.entries(LEGACY)) write(from, redirectPage(site, to));
   write('feed.xml', feed(site, notes));
-  write('sitemap.xml', sitemap(site, notes));
+  write('sitemap.xml', sitemap(site, notes, pages));
   write('llms.txt', llmsTxt(site, notes));
   write('llms-full.txt', llmsFullTxt(site, notes));
   checkLinks();
@@ -732,7 +751,7 @@ async function build() {
 // ---------------------------------------------------------------- local preview
 
 const TYPES = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.xml': 'application/xml',
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.png': 'image/png',
   '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.mp4': 'video/mp4',
 };
@@ -756,7 +775,7 @@ function serve(port = 8000) {
 
   let timer;
   let rebuild = Promise.resolve();
-  for (const p of ['content', 'style.css', 'img', 'video']) {
+  for (const p of ['content', 'pages', 'style.css', 'img', 'video']) {
     fs.watch(path.join(ROOT, p), { recursive: true }, () => {
       clearTimeout(timer);
       timer = setTimeout(() => { rebuild = rebuild.then(build).catch((e) => console.error(e.message)); }, 100);

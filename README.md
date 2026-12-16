@@ -29,6 +29,7 @@ If something's wrong with the file (a missing title, a bad date, a broken image 
 | Name, title, contact info, projects, research, press | `content/site.json` |
 | Design | `style.css` |
 | Images and videos | `img/`, `video/` (reference them as `/img/name.png`) |
+| Hand-built pages | `pages/<name>/` (copied as is to `/<name>/`) |
 | Page templates and the build | `build.mjs` |
 
 To preview locally: `node build.mjs serve`, then open http://localhost:8000. It rebuilds whenever you save.
