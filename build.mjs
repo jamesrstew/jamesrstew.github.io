@@ -305,6 +305,11 @@ at least fails while daring greatly, so that his place shall never be with those
       { '@type': 'ProfilePage', '@id': `${site.url}/`, url: `${site.url}/`, name: site.name, mainEntity: { '@id': `${site.url}/#person` } },
       person(site),
       { '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, author: { '@id': `${site.url}/#person` } },
+      // Companies he founded that have since closed still name him as founder.
+      ...site.experience.filter((e) => e.founder && e.to).map((e) => ({
+        '@type': 'Organization', name: e.org, ...(e.url && { url: e.url }), foundingDate: e.from, dissolutionDate: e.to,
+        founder: { '@id': `${site.url}/#person` }, ...(e.story && { subjectOf: { '@type': 'Article', url: e.story } }),
+      })),
       ...site.research.map((r) => ({
         '@type': 'ScholarlyArticle', headline: r.title, url: r.url, datePublished: r.date,
         publisher: { '@type': 'Organization', name: r.publisher }, author: { '@id': `${site.url}/#person` },
@@ -420,7 +425,7 @@ ${n.body}
 `, site.url);
 
 function llmsTxt(site, notes) {
-  const exp = site.experience.map((e) => `- ${e.title}, ${e.org} (${e.from}–${e.to || 'present'}): ${e.note}`).join('\n');
+  const exp = site.experience.map((e) => `- ${e.title}, ${e.org} (${e.from}–${e.to || 'present'}): ${e.note}${e.story ? ` The story: ${e.story}` : ''}`).join('\n');
   return `# ${site.name}
 
 > ${site.summary}

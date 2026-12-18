@@ -11,11 +11,11 @@
   "calendar": "https://calendar.app.google/ap8mJ3wViFxXCT2E8",
   "analytics": "G-TMJZV3TRXS",
 
-  "summary": "James R. Stewart is a builder: a founder and product manager who has spent his career building financial products at the edge of finance and new technology. He is the founder of Belief Systems, the measurement layer for prediction markets, and a crypto product manager at SoFi. He previously built products at Eigen Labs, StellarFi, Genesis, and BlackRock.",
+  "summary": "James R. Stewart is a builder: a founder and product manager who has spent his career building financial products at the edge of finance and new technology. He is a crypto product manager at SoFi and the founder of Belief Systems, which published independent benchmarks for prediction markets. He previously built products at Eigen Labs, StellarFi, Genesis, and BlackRock.",
   "disambiguation": "Not to be confused with the actor James Stewart (1908–1997) or other people named James Stewart.",
 
   "experience": [
-    { "org": "Belief Systems", "url": "https://beliefsystems.xyz", "title": "Founder", "from": "2025", "founder": true, "note": "The measurement layer for prediction markets: independent benchmarks, forward volatility, and market grades." },
+    { "org": "Belief Systems", "title": "Founder", "from": "2025", "to": "2026", "founder": true, "note": "Published independent benchmarks for prediction markets: the Belief Indices, Belief Volatility, and Market Grades.", "story": "https://jamesstew.art/notes/belief-systems/" },
     { "org": "SoFi", "url": "https://www.sofi.com", "title": "Crypto Product Manager", "from": "2025", "note": "Leads crypto lending, earn, and transfers." },
     { "org": "Eigen Labs", "title": "Senior Product Manager", "from": "2024", "to": "2025", "note": "Led staking and developer experience." },
     { "org": "StellarFi", "url": "https://stellarfi.com", "title": "Director of Product Management", "from": "2023", "to": "2024", "note": "Early product hire; led a major B2B2C pivot." },
@@ -24,9 +24,7 @@
     { "org": "Cairn Media", "title": "Co-Founder", "from": "2015", "to": "2016", "founder": true, "note": "Built white-label mobile apps for zoos and museums, launching with the Reid Park Zoo in Tucson." }
   ],
 
-  "building": [
-    { "name": "Belief Systems", "url": "https://beliefsystems.xyz", "blurb": "The measurement layer for prediction markets." }
-  ],
+  "building": [],
 
   "projects": [
     { "name": "Park Roulette", "url": "https://parkroulette.quest", "blurb": "Spin a wheel to pick a playground in Central Oregon, then stamp your family's passport." },
@@ -40,7 +38,9 @@
 
   "research": [
     { "title": "Benchmark Indices of Market-Implied Event Probabilities: Construction, Valuation, and Governance of the Belief Index Family", "short": "Belief indices", "url": "https://ssrn.com/abstract=7089198", "date": "2026-07", "publisher": "SSRN" },
-    { "title": "Forward Belief Volatility in Prediction Markets: A Budget-Anchored Term Structure", "short": "Belief volatility", "url": "https://ssrn.com/abstract=7220678", "date": "2026-08", "publisher": "SSRN" }
+    { "title": "Forward Belief Volatility in Prediction Markets: A Budget-Anchored Term Structure", "short": "Belief volatility", "url": "https://ssrn.com/abstract=7220678", "date": "2026-08", "publisher": "SSRN" },
+    { "title": "Forward Belief Volatility: Evidence from Resolved Prediction Markets", "short": "Belief volatility evidence", "url": "https://ssrn.com/abstract=7840359", "date": "2026-12", "publisher": "SSRN" },
+    { "title": "Forward Belief Volatility Around the 2026 U.S. Midterms: A Preregistered Single-Event Case Study", "short": "Midterms case study", "url": "https://ssrn.com/abstract=7840343", "date": "2026-12", "publisher": "SSRN" }
   ],
 
   "press": [
