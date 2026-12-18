@@ -142,6 +142,7 @@ pre { overflow-x: auto; padding: 1rem 2ch; background: var(--tint); border-left:
 pre code { background: none; padding: 0; }
 img, video { display: block; max-width: 100%; height: auto; border: 2px solid var(--ink); }
 video { width: 320px; background: var(--ink); }
+video.wide { width: 100%; aspect-ratio: 16 / 9; }
 table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 1.5rem; font-size: .875rem; }
 th, td { padding: .4rem 1.5ch; border: 1px solid var(--ink); text-align: left; vertical-align: top; }
 th { border-bottom-width: 3px; border-bottom-style: double; font-weight: 700; }
